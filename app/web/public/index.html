@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CareCircle - care coordination for families</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<header>
+  <h1>CareCircle <small>care, shared fairly</small></h1>
+  <select id="circlePicker"></select>
+  <label data-auth="header">User <input id="user" size="12"></label>
+  <label data-auth="jwt">Token <input id="token" size="24" placeholder="paste access token"></label>
+  <span id="env" class="pill"></span>
+</header>
+
+<main id="onboarding" hidden>
+  <section>
+    <h2>Start a circle</h2>
+    <form id="createCircle">
+      <input name="name" placeholder="Circle name, e.g. Mom's care" required>
+      <input name="care_recipient" placeholder="Who you're caring for" required>
+      <input name="display_name" placeholder="Your name" required>
+      <input name="email" type="email" placeholder="Your email (for alerts)">
+      <button>Create</button>
+    </form>
+  </section>
+  <section>
+    <h2>Join a circle</h2>
+    <form id="joinCircle">
+      <input name="invite_code" placeholder="Invite code" required>
+      <input name="display_name" placeholder="Your name" required>
+      <input name="email" type="email" placeholder="Your email">
+      <button>Join</button>
+    </form>
+  </section>
+</main>
+
+<main id="dashboard" hidden>
+  <section class="wide">
+    <h2 id="circleTitle"></h2>
+    <div class="stats" id="members"></div>
+    <p class="muted" id="invite"></p>
+    <form id="checkin" style="margin-top:10px">
+      <input name="note" placeholder="Today's check-in note (optional)">
+      <button name="ok" value="true">All good today</button>
+      <button name="ok" value="false" class="ghost">Something's wrong</button>
+    </form>
+  </section>
+
+  <section class="wide">
+    <h2>Tasks</h2>
+    <form id="newTask">
+      <input name="title" placeholder="e.g. Drive Mom to cardiology" required>
+      <select name="kind"><option>appointment</option><option>errand</option><option>refill</option>
+        <option>visit</option><option>other</option></select>
+      <input name="due_at" type="datetime-local">
+      <select name="assignee" id="assigneePicker"></select>
+      <button>Add</button>
+    </form>
+    <table><thead><tr><th>Due</th><th>Task</th><th>Assigned to</th><th></th></tr></thead><tbody id="tasks"></tbody></table>
+  </section>
+
+  <section>
+    <h2>Voice notes from visits</h2>
+    <form id="voice">
+      <input type="file" name="file" accept="audio/*,.txt" capture required>
+      <button>Upload</button>
+    </form>
+    <div id="notes"></div>
+  </section>
+
+  <section>
+    <h2>Medications</h2>
+    <form id="newMed">
+      <input name="name" placeholder="Name" required><input name="dose" placeholder="Dose">
+      <input name="schedule" placeholder="Schedule"><input name="refill_due" type="date">
+      <button>Add</button>
+    </form>
+    <table><tbody id="meds"></tbody></table>
+  </section>
+
+  <section>
+    <h2>Shared expenses</h2>
+    <form id="newExpense">
+      <input name="amount" type="number" step="0.01" placeholder="Amount" required>
+      <input name="description" placeholder="What for" required>
+      <button>Add</button>
+    </form>
+    <div id="balances"></div>
+  </section>
+
+  <section>
+    <h2>Recent activity</h2>
+    <table><tbody id="activity"></tbody></table>
+  </section>
+</main>
+<div id="toast" class="toast" hidden></div>
+<script src="common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
